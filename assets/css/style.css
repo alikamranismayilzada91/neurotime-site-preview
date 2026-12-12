@@ -960,3 +960,4 @@ a.card:hover .card-corner { background: var(--nt-blue); color: #fff; border-colo
 
 .preview-ribbon { position: relative; z-index: 120; background: var(--nt-navy); color: rgba(255,255,255,.85); font-size: 13px; text-align: center; padding: 8px 16px; border-bottom: 1px solid rgba(77,220,220,.35); }
 .preview-ribbon { position: fixed; left: 16px; bottom: 16px; z-index: 120; max-width: calc(100% - 32px); text-align: left; border: 1px solid rgba(77,220,220,.4); border-radius: 999px; padding: 8px 14px; box-shadow: 0 10px 30px -12px rgba(10,30,74,.5); pointer-events: none; }
+.preview-ribbon { left: auto; right: 16px; max-width: min(420px, calc(100% - 32px)); font-size: 12px; }
