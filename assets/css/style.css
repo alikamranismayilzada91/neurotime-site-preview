@@ -980,4 +980,8 @@ a.card:hover .card-corner { background: var(--nt-blue); color: #fff; border-colo
 .art-img + svg { position: relative; }
 .art:hover .art-img + svg, .art:focus-visible .art-img + svg { transform: none; }
 
+/* Official Obsera mark */
+.ob-tile img { width: 22px; height: auto; display: block; }
+.ico-box .ico-img { width: 22px; height: auto; display: block; }
+
 .preview-ribbon { position: fixed; right: 16px; bottom: 16px; z-index: 120; max-width: min(420px, calc(100% - 32px)); background: var(--nt-navy); color: rgba(255,255,255,.85); font-size: 12px; text-align: left; border: 1px solid rgba(77,220,220,.4); border-radius: 999px; padding: 8px 14px; box-shadow: 0 10px 30px -12px rgba(10,30,74,.5); pointer-events: none; }
