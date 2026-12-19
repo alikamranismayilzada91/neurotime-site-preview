@@ -984,4 +984,14 @@ a.card:hover .card-corner { background: var(--nt-blue); color: #fff; border-colo
 .ob-tile img { width: 22px; height: auto; display: block; }
 .ico-box .ico-img { width: 22px; height: auto; display: block; }
 
+/* Language switch links */
+.lang a { color: inherit; transition: color .2s, background .2s; }
+.lang a:not(.is-active):hover { color: #fff; background: rgba(255,255,255,.08); }
+.site-header.is-solid .lang a:not(.is-active):hover, body.header-light .site-header .lang a:not(.is-active):hover, .mobile-nav .lang a:not(.is-active):hover { color: var(--nt-blue); background: var(--nt-mist); }
+
+/* Grid items may shrink below their content's min width (prevents sideways scroll on phones) */
+.bento > *, .prose-wrap > *, .grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
+.prose { overflow-wrap: break-word; }
+@media (max-width: 720px) { .btn { white-space: normal; text-align: center; } .prose-wrap > * > * { min-width: 0; max-width: 100%; } }
+
 .preview-ribbon { position: fixed; right: 16px; bottom: 16px; z-index: 120; max-width: min(420px, calc(100% - 32px)); background: var(--nt-navy); color: rgba(255,255,255,.85); font-size: 12px; text-align: left; border: 1px solid rgba(77,220,220,.4); border-radius: 999px; padding: 8px 14px; box-shadow: 0 10px 30px -12px rgba(10,30,74,.5); pointer-events: none; }

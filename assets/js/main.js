@@ -139,7 +139,13 @@
     var hidden = form.querySelector('#f-source');
     if (hidden && q) hidden.value = q;
 
-    var msgs = { required: 'Bu sahəni doldurun.', email: 'Düzgün e-poçt ünvanı daxil edin.' };
+    var L = (document.documentElement.lang || 'az').slice(0, 2);
+    var T = {
+      az: { required: 'Bu sahəni doldurun.', email: 'Düzgün e-poçt ünvanı daxil edin.', ok: 'Müraciətiniz qəbul edildi. Komandamız sizinlə əlaqə saxlayacaq.', fail: null },
+      en: { required: 'Please fill in this field.', email: 'Please enter a valid email address.', ok: 'Your request has been received. Our team will get in touch with you.', fail: 'We could not send your request. Please try again or contact us by phone.' },
+      uz: { required: 'Ushbu maydonni toʻldiring.', email: 'Toʻgʻri elektron pochta manzilini kiriting.', ok: 'Murojaatingiz qabul qilindi. Jamoamiz siz bilan bogʻlanadi.', fail: 'Murojaatni yuborib boʻlmadi. Qayta urinib koʻring yoki biz bilan telefon orqali bogʻlaning.' }
+    }[L] || null;
+    var msgs = T || { required: 'Bu sahəni doldurun.', email: 'Düzgün e-poçt ünvanı daxil edin.' };
     function validateField(f) {
       var input = f.querySelector('input, select, textarea');
       if (!input) return true;
@@ -173,7 +179,7 @@
       var done = function (ok) {
         btn.classList.remove('is-loading');
         status.classList.add(ok ? 'ok' : 'fail');
-        status.textContent = ok ? 'Müraciətiniz qəbul edildi. Komandamız sizinlə əlaqə saxlayacaq.' : 'Müraciəti göndərmək mümkün olmadı. Yenidən cəhd edin və ya telefonla əlaqə saxlayın.';
+        status.textContent = ok ? (T ? T.ok : 'Müraciətiniz qəbul edildi. Komandamız sizinlə əlaqə saxlayacaq.') : (T && T.fail ? T.fail : 'Müraciəti göndərmək mümkün olmadı. Yenidən cəhd edin və ya telefonla əlaqə saxlayın.');
         status.setAttribute('tabindex', '-1'); status.focus();
         if (ok) form.reset();
       };
