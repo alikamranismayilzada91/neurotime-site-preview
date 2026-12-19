@@ -974,4 +974,10 @@ a.card:hover .card-corner { background: var(--nt-blue); color: #fff; border-colo
 @media (min-width: 721px) { .marquee-item { height: 68px; } .marquee-item .client-logo { height: clamp(24px, calc(var(--lh) * 80px), 66px); } }
 @media (max-width: 720px) { .grid-4:has(> .client-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .client-card { min-height: 112px; padding: 18px 14px; } .client-card .client-logo { max-width: 100%; } .client-cta { min-height: 112px !important; } }
 
+/* Picture covers on article cards: photo zooms on hover, icon tile stays put on top */
+.art-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .7s var(--ease); }
+.art:hover .art-img, .art:focus-visible .art-img { transform: scale(1.05); }
+.art-img + svg { position: relative; }
+.art:hover .art-img + svg, .art:focus-visible .art-img + svg { transform: none; }
+
 .preview-ribbon { position: fixed; right: 16px; bottom: 16px; z-index: 120; max-width: min(420px, calc(100% - 32px)); background: var(--nt-navy); color: rgba(255,255,255,.85); font-size: 12px; text-align: left; border: 1px solid rgba(77,220,220,.4); border-radius: 999px; padding: 8px 14px; box-shadow: 0 10px 30px -12px rgba(10,30,74,.5); pointer-events: none; }
