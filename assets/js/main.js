@@ -183,11 +183,14 @@
         status.setAttribute('tabindex', '-1'); status.focus();
         if (ok) form.reset();
       };
+      var lf = form.querySelector('[data-form-lang]'); if (lf) lf.value = L;
+      var hp = form.querySelector('[name="website"]'); if (hp && hp.value) { done(true); return; } // spam trap
       if (endpoint && endpoint !== '#') {
         fetch(endpoint, { method: 'POST', body: new FormData(form) }).then(function (r) { done(r.ok); }).catch(function () { done(false); });
       } else {
-        // Backend hələ qoşulmayıb: UI vəziyyətini nümayiş etdiririk
-        setTimeout(function () { done(true); }, 900);
+        // No endpoint configured: the preview build fakes success, production reports failure so no request is silently lost
+        var demo = !!document.querySelector('.preview-ribbon');
+        setTimeout(function () { done(demo); }, 900);
       }
     });
   }

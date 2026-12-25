@@ -993,5 +993,24 @@ a.card:hover .card-corner { background: var(--nt-blue); color: #fff; border-colo
 .bento > *, .prose-wrap > *, .grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
 .prose { overflow-wrap: break-word; }
 @media (max-width: 720px) { .btn { white-space: normal; text-align: center; } .prose-wrap > * > * { min-width: 0; max-width: 100%; } }
+/* Spam trap field, hidden from people */
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+/* News ("Neurotime gündəmi") */
+.art-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; }
+.news-date { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+.art--feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-bottom: 72px; }
+.art--feature .art-body { padding: 0; gap: 14px; }
+.art--feature h2 { font-size: clamp(26px, 3vw, 40px); line-height: 1.15; letter-spacing: -.02em; color: var(--nt-navy); transition: color .2s; }
+.art--feature:hover h2 { color: var(--nt-blue); }
+.art--feature .art-body p { font-size: 18px; }
+.news-hero .art-img { position: absolute; }
+.news-facts dl { margin: 0; display: grid; gap: 16px; }
+.news-facts dt { color: var(--text-muted); font-size: 13px; }
+.news-facts dd { margin: 2px 0 0; color: var(--nt-navy); font-weight: 600; font-size: 16px; }
+.news-source { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 16px; }
+.prose .news-source { margin-top: 44px; }
+@media (max-width: 960px) { .art--feature { grid-template-columns: 1fr; gap: 20px; margin-bottom: 48px; } }
+@media (max-width: 720px) { .art-grid--2 { grid-template-columns: 1fr; } .art--feature .art-body p { font-size: 16px; }
+  .news-facts { position: static; display: block; margin-bottom: 32px; padding: 20px; border-radius: 16px; background: var(--nt-mist); } }
 
 .preview-ribbon { position: fixed; right: 16px; bottom: 16px; z-index: 120; max-width: min(420px, calc(100% - 32px)); background: var(--nt-navy); color: rgba(255,255,255,.85); font-size: 12px; text-align: left; border: 1px solid rgba(77,220,220,.4); border-radius: 999px; padding: 8px 14px; box-shadow: 0 10px 30px -12px rgba(10,30,74,.5); pointer-events: none; }
