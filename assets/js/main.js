@@ -131,7 +131,7 @@
       'project': 'project', 'ai-transformation': 'ai', 'applied-ai': 'applied-ai', 'automation': 'automation',
       'software': 'software', 'integration': 'integration', 'obsera': 'obsera', 'omnichannel': 'obsera', 'obsera-ai': 'obsera',
       'media-monitoring': 'mediaeye', 'media-coverage': 'mediaeye', 'media-reports': 'mediaeye', 'benchmarking': 'mediaeye',
-      'media-alerts': 'mediaeye', 'tv-radio': 'tv-radio', 'forsera': 'forsera', 'product-demo': 'product-demo'
+      'media-alerts': 'mediaeye', 'tv-radio': 'tv-radio', 'forsera': 'forsera', 'audsera': 'audsera', 'product-demo': 'product-demo'
     };
     var q = params.get('interest');
     var sel = form.querySelector('#f-interest');
